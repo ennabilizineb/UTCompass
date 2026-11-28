@@ -1,0 +1,46 @@
+:root {
+    --navy: #10233f;
+    --navy-deep: #0b1930;
+    --ink: #17263c;
+    --muted: #6c7a8e;
+    --line: #e8edf3;
+    --surface: #ffffff;
+    --page: #f4f7fb;
+    --accent: #e7a34b;
+}
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.app-navbar { background: linear-gradient(110deg, var(--navy-deep), #17365d); box-shadow: 0 5px 20px rgba(10, 25, 48, .12); }
+.navbar-brand { letter-spacing: .2px; }
+.brand-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 7px; border-radius: 9px; background: var(--accent); color: #17263c; font-weight: 900; }
+.eyebrow, .lot-kicker { color: #b4772e; font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.page-title { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.55rem); font-weight: 800; letter-spacing: -.04em; }
+.updated-chip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid #dfe8e4; border-radius: 999px; background: #fff; color: #506276; font-size: .82rem; white-space: nowrap; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #27a36a; box-shadow: 0 0 0 4px #e5f5ed; }
+.demo-notice { padding: 13px 16px; border: 1px solid #f2dfbd; border-left: 4px solid var(--accent); border-radius: 10px; background: #fff9ef; color: #72552b; font-size: .9rem; }
+.metric-card, .panel-card, .lot-card { height: 100%; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 5px 18px rgba(22, 42, 70, .035); }
+.metric-card { padding: 20px; }
+.metric-label { color: var(--muted); font-size: .85rem; font-weight: 650; }
+.metric-value { margin-top: 7px; color: var(--navy); font-size: 2.1rem; font-weight: 800; line-height: 1.1; }
+.metric-foot { margin-top: 7px; color: #8b98a8; font-size: .75rem; }
+.metric-available .metric-value { color: #198754; }
+.metric-occupied .metric-value { color: #dc3545; }
+.metric-reserved .metric-value { color: #b7791f; }
+.panel-card { padding: clamp(18px, 3vw, 26px); }
+.section-title { color: var(--navy); font-size: 1.2rem; font-weight: 800; }
+.lot-card { padding: 20px; box-shadow: none; }
+.lot-title { margin: 6px 0 4px; color: var(--navy); font-size: 1.15rem; font-weight: 800; }
+.lot-location { color: var(--muted); font-size: .85rem; }
+.occupancy-badge { padding: 7px 10px; border-radius: 999px; background: #eef3fa; color: #345174; font-size: .72rem; font-weight: 750; white-space: nowrap; }
+.occupancy-progress { height: 9px; border-radius: 20px; background: #edf1f6; }
+.occupancy-progress .progress-bar { border-radius: 20px; background: linear-gradient(90deg, #e7a34b, #d97945); }
+.lot-stat { display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 10px; background: #f7f9fc; color: var(--muted); font-size: .75rem; }
+.stat-number { font-size: 1.25rem; font-weight: 800; }
+.lot-capacity { color: #8995a5; font-size: .75rem; }
+.form-label { color: #40516a; font-size: .84rem; font-weight: 700; }
+.form-select { min-height: 44px; border-color: #dce4ee; }
+.btn-primary { min-height: 44px; border-color: var(--navy); background: var(--navy); font-weight: 700; }
+.btn-primary:hover { border-color: #1b3e68; background: #1b3e68; }
+.empty-state { padding: 28px; border: 1px dashed #ccd6e2; border-radius: 12px; color: var(--muted); text-align: center; }
+.app-footer { color: #8995a5; font-size: .78rem; }
+@media (max-width: 575px) { .metric-card { padding: 15px; } .metric-value { font-size: 1.75rem; } .lot-card { padding: 16px; } }
