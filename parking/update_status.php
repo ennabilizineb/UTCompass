@@ -27,8 +27,19 @@ if (!$spaceId || !in_array($status, $allowedStatuses, true)) {
 try {
     $statement = $pdo->prepare('UPDATE parking_spaces SET status = :status WHERE space_id = :space_id');
     $statement->execute(['status' => $status, 'space_id' => $spaceId]);
-    $_SESSION['flash_message'] = $statement->rowCount() >= 0 ? 'Parking-space status saved.' : 'No parking-space record was changed.';
-    $_SESSION['flash_type'] = 'success';
+
+    // rowCount() can be zero when the requested status is already stored.
+    // Check whether the space exists before reporting a successful update.
+    $checkSpace = $pdo->prepare('SELECT 1 FROM parking_spaces WHERE space_id = :space_id LIMIT 1');
+    $checkSpace->execute(['space_id' => $spaceId]);
+
+    if (!$checkSpace->fetchColumn()) {
+        $_SESSION['flash_message'] = 'Parking space not found.';
+        $_SESSION['flash_type'] = 'danger';
+    } else {
+        $_SESSION['flash_message'] = 'Parking-space status saved.';
+        $_SESSION['flash_type'] = 'success';
+    }
 } catch (PDOException $exception) {
     $_SESSION['flash_message'] = 'The parking-space status could not be updated.';
     $_SESSION['flash_type'] = 'danger';
