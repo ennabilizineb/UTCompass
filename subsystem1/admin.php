@@ -61,7 +61,7 @@ $status = (string)($_GET['status'] ?? '');
 <title>UTCompass | Route Management</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
 <body class="bg-light"><main class="container py-5" style="max-width:980px">
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h1 class="h3 mb-1">UTCompass · Route Management</h1><p class="text-secondary mb-0">Manage shuttle routes</p></div><a class="btn btn-outline-primary" href="routes.php">View routes</a></div>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h1 class="h3 mb-1">UTCompass · Route Management</h1><p class="text-secondary mb-0">Manage shuttle routes</p></div><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="routes.php">View routes</a><a class="btn btn-primary" href="stops.php">Manage stops</a></div></div>
 <?php if ($error): ?><div class="alert alert-danger" role="alert"><?=h($error)?></div><?php endif; ?>
 <?php if (isset($messages[$status])): ?><div class="alert alert-success" role="status"><?=h($messages[$status])?></div><?php endif; ?>
 <div class="row g-4"><div class="col-md-5"><section class="card shadow-sm"><div class="card-header fw-semibold"><?= $editing ? 'Edit route #'.(int)$editing['id'] : 'Add route' ?></div><div class="card-body">
