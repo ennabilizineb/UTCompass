@@ -9,12 +9,12 @@
 
 ## TINKER CO. MEMBERS
 
-| Name | Matric Number | Subsystem |
-|------|---------------|-----------|
-| Zeng Liting | A24CS4073 | 1 – Shuttle Schedule & Route Management |
-| Ennabili Zineb | A24CS4057 | 2 – Real-Time GPS & Fleet Tracking |
-| Rawan MohamedSalih Magzob | A24CS4066 | 3 – Ride Reservation & Alert Notification |
-| Abu Saleh Md Tahsin | A24CS4060 | 4 – Parking Availability & Reservation |
+| Github Nickname | Name | Matric Number | Subsystem |
+|-----------------|------|---------------|-----------|
+| @zeng1608 | Zeng Liting | A24CS4073 | 1 – Shuttle Schedule & Route Management |
+| @ennabilizineb | Ennabili Zineb | A24CS4057 | 2 – Real-Time GPS & Fleet Tracking |
+| @Rawan740 | Rawan MohamedSalih Magzob | A24CS4066 | 3 – Ride Reservation & Alert Notification |
+| @asmtahsin | Abu Saleh Md Tahsin | A24CS4060 | 4 – Parking Availability & Reservation |
 
 ## SPRINT PLAN
 
