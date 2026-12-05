@@ -57,5 +57,6 @@ utcompass/
 ├── includes/             # Shared PHP helpers (DB connection, mailer, telemetry logic)
 ├── simulator/            # GPS simulator
 ├── tests/                # Postman collections and test evidence
+├── UTCompassModulesMembers.md
 └── README.md
 ```
