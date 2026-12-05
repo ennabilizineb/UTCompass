@@ -35,3 +35,27 @@ This repository forms part of the project deliverables for:
 * **Course:** SCSE2243 - Application Development 1
 * **Department:** Software Engineering Department, Faculty of Computing (FC)
 * **Institution:** Universiti Teknologi Malaysia (UTM JB)
+
+---
+
+## 📁 Project Structure
+
+```
+utcompass/
+├── api/                  # REST-style JSON endpoints (PHP)
+│   ├── routes/           # Subsystem 1
+│   ├── tracking/         # Subsystem 2
+│   ├── reservations/     # Subsystem 3
+│   └── parking/          # Subsystem 4
+├── assets/               
+│   ├── index/            # HTML
+│   ├── script/           # JS
+│   ├── style/            # CSS
+│   ├── img/              # images, logo
+├── config/               # App and database configuration
+├── database/             # SQL schema and seed data
+├── includes/             # Shared PHP helpers (DB connection, mailer, telemetry logic)
+├── simulator/            # GPS simulator
+├── tests/                # Postman collections and test evidence
+└── README.md
+```
