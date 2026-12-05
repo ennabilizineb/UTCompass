@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/../../config/db.php';
 if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 if (empty($_SESSION['csrf_route'])) { $_SESSION['csrf_route'] = bin2hex(random_bytes(32)); }
 function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
@@ -59,12 +59,34 @@ $status = (string)($_GET['status'] ?? '');
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UTCompass | Route Management</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
-<body class="bg-light"><main class="container py-5" style="max-width:980px">
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h1 class="h3 mb-1">UTCompass · Route Management</h1><p class="text-secondary mb-0">Manage shuttle routes</p></div><div class="d-flex gap-2"><a class="btn btn-outline-primary" href="routes.php">View routes</a><a class="btn btn-primary" href="stops.php">Manage stops</a></div></div>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="../style/utcompass.css"></head>
+<body class="bg-light">
+    <header class="uc-nav">
+        <div class="uc-nav__inner uc-shell">
+            <a class="uc-brand" href="routes.php">
+                <span class="uc-brand__logo uc-brand__fallback" aria-hidden="true"><img src="../img/utcompass-logo.jpeg"
+                class="uc-brand__logo"alt="UTCompass Logo"></span>
+                <span class="uc-brand__text">
+                    <span class="uc-brand__name">UTCompass</span>
+                    <span class="uc-brand__sub">Shuttle Route Management</span>
+                </span>
+            </a>
+            
+            <nav aria-label="Subsystem 1 navigation">
+                <a href="routes.php">Routes</a>
+                <a href="admin.php"aria-current="page">Manage Routes</a>
+                <a href="stops.php">Manage Stops</a>
+            </nav>
+        </div>
+    </header>
+<main class="uc-shell py-4">
+<section class="uc-head">
+  <h1>Route Management</h1>
+  <p>Create, update, and manage campus shuttle routes.</p>
+</section>
 <?php if ($error): ?><div class="alert alert-danger" role="alert"><?=h($error)?></div><?php endif; ?>
 <?php if (isset($messages[$status])): ?><div class="alert alert-success" role="status"><?=h($messages[$status])?></div><?php endif; ?>
-<div class="row g-4"><div class="col-md-5"><section class="card shadow-sm"><div class="card-header fw-semibold"><?= $editing ? 'Edit route #'.(int)$editing['id'] : 'Add route' ?></div><div class="card-body">
+<div class="row g-4"><div class="col-md-5"><section class="card shadow-sm uc-panel"><div class="card-header fw-semibold"><?= $editing ? 'Edit route #'.(int)$editing['id'] : 'Add route' ?></div><div class="card-body">
 <form method="post" action="admin.php">
 <input type="hidden" name="csrf" value="<?=h($_SESSION['csrf_route'])?>">
 <input type="hidden" name="action" value="<?= $editing ? 'update' : 'create' ?>">
@@ -74,7 +96,7 @@ $status = (string)($_GET['status'] ?? '');
 <button class="btn btn-primary" type="submit"><?= $editing ? 'Save changes' : 'Add route' ?></button>
 <?php if ($editing): ?><a href="admin.php" class="btn btn-outline-secondary">Cancel</a><?php endif; ?>
 </form></div></section></div>
-<div class="col-md-7"><section class="card shadow-sm"><div class="card-header fw-semibold">Existing routes</div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>ID</th><th>Route</th><th>Actions</th></tr></thead><tbody>
+<div class="col-md-7"><section class="card shadow-sm uc-panel"><div class="card-header fw-semibold">Existing routes</div><div class="table-responsive"><table class="table align-middle mb-0 uc-table"><thead><tr><th>ID</th><th>Route</th><th>Actions</th></tr></thead><tbody>
 <?php foreach ($routes as $route): ?><tr><td><?= (int)$route['id'] ?></td><td><?=h($route['route_name'])?><div class="small text-secondary"><?=h($route['description'] ?? '')?></div></td><td><div class="d-flex gap-1 flex-wrap"><a class="btn btn-sm btn-outline-primary" href="admin.php?edit=<?=(int)$route['id']?>">Edit</a><a class="btn btn-sm btn-outline-secondary" href="routes.php?id=<?=(int)$route['id']?>">View</a>
 <form method="post" action="admin.php" onsubmit="return confirm('Delete this route and its assigned stops?');"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf_route'])?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?=(int)$route['id']?>"><button type="submit" class="btn btn-sm btn-outline-danger">Delete</button></form></div></td></tr><?php endforeach; ?>
 <?php if (!$routes): ?><tr><td colspan="3" class="text-secondary">No routes yet.</td></tr><?php endif; ?>

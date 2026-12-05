@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../../config/db.php';
 if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 
 function respond(array $payload, int $code = 200): void {
@@ -15,7 +15,7 @@ function positiveId($value): int {
     return $id;
 }
 function gotoPage(string $status, int $routeId = 0): void {
-    header('Location: ../stops.php?status=' . urlencode($status) . ($routeId > 0 ? '&route_id=' . $routeId : ''), true, 303);
+    header('Location: ../../assets/index/stops.php?status=' . urlencode($status) . ($routeId > 0 ? '&route_id=' . $routeId : ''), true, 303);
     exit;
 }
 function assertExists(PDO $db, string $table, int $id): void {
@@ -43,7 +43,7 @@ try {
         respond(['error' => 'Invalid session. Refresh the page.'], 403);
     }
     $action = (string)($_POST['action'] ?? '');
-    $routeContext = isset($_POST['route_id']) && $_POST['route_id'] !== '' ? positiveId($_POST['route_id']) : 0;
+    $routeContext = isset($_POST['route_id']) && $_POST['route_id'] !== '' && $_POST['route_id']!== '0' ? positiveId($_POST['route_id']) : 0;
     if ($action === 'create_stop' || $action === 'rename_stop') {
         $name = trim((string)($_POST['stop_name'] ?? ''));
         if ($name === '' || mb_strlen($name) > 100) { throw new InvalidArgumentException('Stop name must be 1–100 characters.'); }
