@@ -22,7 +22,7 @@ try {
   <link rel="stylesheet" href="../assets/style/utcompass-s3.css">
 </head>
 <body>
-<div class="uc-shell uc-shell--narrow">
+<div class="uc-shell">
   <header class="uc-topbar">
     <a class="uc-brand" href="checkin.php">
       <img src="../assets/img/logo.png" alt="UTCompass" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
@@ -40,6 +40,7 @@ try {
 
     <?php if ($error): ?><div class="uc-msg uc-msg--danger" style="margin-bottom:16px"><?= pv_e($error) ?></div><?php endif; ?>
 
+    <div class="uc-grid">
     <form id="checkinForm" class="uc-card" novalidate>
       <input type="hidden" id="csrf" value="<?= pv_e($csrf) ?>">
       <div class="uc-field">
@@ -62,7 +63,11 @@ try {
       </div>
     </form>
 
-    <div id="result" class="uc-result" role="status" aria-live="polite"></div>
+    <section class="uc-card uc-panel" aria-label="Result">
+      <h2 class="uc-panel-title">Result</h2>
+      <div id="result" class="uc-result" role="status" aria-live="polite"><p class="uc-empty-note">Verify a pass or check in to see the result here.</p></div>
+    </section>
+    </div>
     <a class="uc-link" href="history.php">Admin: check-in history</a>
   </main>
 </div>
