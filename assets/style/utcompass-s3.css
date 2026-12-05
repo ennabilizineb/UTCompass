@@ -1,0 +1,83 @@
+/* UTCompass | Subsystem 3 | page styles
+   Palette follows the team's Canva interface designs (maroon primary, teal accent, soft grey-blue page).
+   Change the variables below to the exact hex codes from the shared UTCompass stylesheet if they differ. */
+:root{
+  --uc-primary:#7a1038;      /* maroon: buttons, brand, active tab */
+  --uc-primary-dark:#5f0d2c;
+  --uc-teal:#1f9d90;         /* accent: success, positive */
+  --uc-amber:#e5a04a;        /* accent: warning */
+  --uc-red:#d94c4c;          /* accent: rejected */
+  --uc-ink:#202838;          /* headings and body text */
+  --uc-muted:#6b7686;
+  --uc-line:#e3e8ef;
+  --uc-page:#f4f7fa;
+  --uc-card:#ffffff;
+  --uc-radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--uc-page);color:var(--uc-ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--uc-primary)}
+.uc-shell{max-width:1040px;margin:0 auto;padding:0 20px 48px}
+.uc-shell--narrow{max-width:600px}
+
+/* top bar: logo + page tabs */
+.uc-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0}
+.uc-brand{display:flex;align-items:center;gap:10px;color:var(--uc-ink);font-weight:800;font-size:1.15rem;text-decoration:none}
+.uc-brand img{height:36px;width:auto;display:block}
+.uc-brand .uc-mark{display:none;width:36px;height:36px;border-radius:9px;background:var(--uc-primary);color:#fff;place-items:center;font-weight:800}
+.uc-tabs{display:inline-flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--uc-line);border-radius:999px;box-shadow:0 1px 3px rgba(32,40,56,.06)}
+.uc-tab{padding:6px 16px;border-radius:999px;color:var(--uc-muted);text-decoration:none;font-size:.9rem;font-weight:600}
+.uc-tab.is-active{background:var(--uc-line);color:var(--uc-ink)}
+
+.uc-title{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px}
+.uc-sub{color:var(--uc-muted);margin:0 0 22px;max-width:620px}
+.uc-badge-admin{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--uc-line);color:var(--uc-muted);font-size:.75rem;font-weight:700}
+
+/* cards and forms */
+.uc-card{background:var(--uc-card);border:1px solid var(--uc-line);border-radius:var(--uc-radius);box-shadow:0 2px 8px rgba(32,40,56,.05);padding:22px}
+.uc-field{margin-bottom:16px}
+.uc-label{display:block;margin-bottom:6px;font-size:.82rem;font-weight:700;color:var(--uc-ink)}
+.uc-input,.uc-select{display:block;width:100%;height:44px;padding:0 12px;border:1px solid #cfd6e0;border-radius:8px;background:#fff;color:var(--uc-ink);font:inherit}
+.uc-input--code{text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem}
+.uc-input:focus,.uc-select:focus{outline:3px solid rgba(122,16,56,.18);border-color:var(--uc-primary)}
+.uc-help{margin-top:5px;color:var(--uc-muted);font-size:.8rem}
+.uc-actions{display:flex;gap:10px;flex-wrap:wrap}
+.uc-btn{flex:1 1 140px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--uc-primary);font:inherit;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.uc-btn--primary{background:var(--uc-primary);color:#fff}
+.uc-btn--primary:hover{background:var(--uc-primary-dark)}
+.uc-btn--ghost{background:#fff;color:var(--uc-primary)}
+.uc-btn--ghost:hover{background:#f9eef2}
+.uc-btn:disabled{opacity:.6;cursor:not-allowed}
+.uc-btn--inline{flex:0 0 auto}
+.uc-link{display:inline-block;margin-top:18px;font-size:.9rem;font-weight:600}
+
+/* result message */
+.uc-result{margin-top:16px}
+.uc-msg{border-radius:var(--uc-radius);padding:16px 18px;border:1px solid;border-left-width:5px}
+.uc-msg h2{margin:0 0 6px;font-size:1.05rem}
+.uc-msg p{margin:2px 0;font-size:.92rem}
+.uc-msg--success{background:#e8f6f4;border-color:#b6e0db;border-left-color:var(--uc-teal);color:#0f5e56}
+.uc-msg--warning{background:#fff6e8;border-color:#f3dcb7;border-left-color:var(--uc-amber);color:#7a4f10}
+.uc-msg--danger{background:#fdecec;border-color:#f3c2c2;border-left-color:var(--uc-red);color:#8f2424}
+
+/* history: filters, stat cards, table */
+.uc-filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-bottom:18px}
+.uc-filters .uc-field{margin:0}
+@media(max-width:760px){.uc-filters{grid-template-columns:1fr 1fr}}
+.uc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.uc-stat{background:#fff;border:1px solid var(--uc-line);border-top:4px solid var(--uc-muted);border-radius:var(--uc-radius);padding:14px 18px}
+.uc-stat strong{display:block;font-size:1.9rem;line-height:1.1}
+.uc-stat span{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--uc-muted)}
+.uc-stat--success{border-top-color:var(--uc-teal)}.uc-stat--success strong{color:var(--uc-teal)}
+.uc-stat--rejected{border-top-color:var(--uc-red)}.uc-stat--rejected strong{color:var(--uc-red)}
+.uc-table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--uc-line);border-radius:var(--uc-radius)}
+.uc-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.uc-table th{padding:11px 14px;text-align:left;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--uc-muted);background:#f8fafc;border-bottom:1px solid var(--uc-line)}
+.uc-table td{padding:10px 14px;border-bottom:1px solid #eef1f5;white-space:nowrap}
+.uc-table tr:last-child td{border-bottom:0}
+.uc-empty{color:var(--uc-muted);text-align:center;padding:24px}
+.uc-pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.74rem;font-weight:700}
+.uc-pill--success{background:#dff3f0;color:#0f6b60}
+.uc-pill--rejected{background:#fbe0e0;color:#a52a2a}
+.uc-filters .uc-actions{flex-wrap:nowrap}
+.uc-filters .uc-actions .uc-btn{flex:1 1 0;min-width:0}
