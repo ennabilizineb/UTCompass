@@ -1,10 +1,10 @@
 <?php
 /**
- * GET subsystem3/api/verify_pass.php?pass_code=UTC-1001
+ * GET api/reservations/verify_pass.php?pass_code=UTC-1001
  * Checks a pass without recording a check-in.
  */
-require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../helpers/pass_verification.php';
+require_once __DIR__ . '/../../config/db_s3.php';
+require_once __DIR__ . '/../../includes/pass_verification.php';
 try {
     $code = pv_normalise_code((string)($_GET['pass_code'] ?? ''));
     if ($code === null) {

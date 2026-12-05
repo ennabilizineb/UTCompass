@@ -1,12 +1,12 @@
 <?php
 /**
- * POST subsystem3/api/checkin.php   fields: csrf, pass_code, shuttle_id
+ * POST api/reservations/checkin.php   fields: csrf, pass_code, shuttle_id
  * Verifies the pass and records the check-in.
  * Business rejections (expired, duplicate...) return HTTP 200 with success=false and a reason_code.
- * Bad requests return 4xx. Get the csrf value from api/csrf.php.
+ * Bad requests return 4xx. Get the csrf value from api/reservations/csrf.php.
  */
-require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../helpers/pass_verification.php';
+require_once __DIR__ . '/../../config/db_s3.php';
+require_once __DIR__ . '/../../includes/pass_verification.php';
 try {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
         header('Allow: POST');
