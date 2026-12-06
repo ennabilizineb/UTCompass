@@ -9,12 +9,12 @@
 
 ## TINKER CO. MEMBERS
 
-| Name | Matric Number | Subsystem |
-|------|---------------|-----------|
-| Zeng Liting | A24CS4073 | 1 – Shuttle Schedule & Route Management |
-| Ennabili Zineb | A24CS4057 | 2 – Real-Time GPS & Fleet Tracking |
-| Rawan MohamedSalih Magzob | A24CS4066 | 3 – Ride Reservation & Alert Notification |
-| Abu Saleh Md Tahsin | A24CS4060 | 4 – Parking Availability & Reservation |
+| Github Nickname | Name | Matric Number | Subsystem |
+|-----------------|------|---------------|-----------|
+| @zeng1608 | Zeng Liting | A24CS4073 | 1 – Shuttle Schedule & Route Management |
+| @ennabilizineb | Ennabili Zineb | A24CS4057 | 2 – Real-Time GPS & Fleet Tracking |
+| @Rawan740 | Rawan MohamedSalih Magzob | A24CS4066 | 3 – Ride Reservation & Alert Notification |
+| @asmtahsin | Abu Saleh Md Tahsin | A24CS4060 | 4 – Parking Availability & Reservation |
 
 ## SPRINT PLAN
 
@@ -42,7 +42,7 @@
 
 | Sprint | Module | FrontEnd | BackEnd | Database |
 |--------|--------|----------|---------|----------|
-| 1 | Telemetry Ingestion & Data Smoothing | <ul><li>[GPS Simulator Page](frontend/gps_simulator.html)</li><li>[Telemetry Monitor Page (Admin)](frontend/telemetry_monitor.html)</li></ul> | <ul><li>[Telemetry Controller](backend/api/telemetry.php)</li><li>[Data Smoothing Helper](backend/helpers/smoothing.php)</li></ul> | <ul><li>[GPS Records Table](database/gps_records.sql)</li><li>[Vehicles Table](database/vehicles.sql)</li></ul> |
+| 1 | Telemetry Ingestion & Data Smoothing | <ul><li>[GPS Simulator Page](assets/index/gps_simulator.html)</li><li>[Telemetry Monitor Page (Admin)](assets/index/telemetry_monitor.html)</li></ul> | <ul><li>[Telemetry Controller](api/tracking/telemetry.php)</li><li>[Data Smoothing Helper](includes/smoothing.php)</li></ul> | <ul><li>[GPS Records Table](database/gps_records.sql)</li><li>[Vehicles Table](database/vehicles.sql)</li></ul> |
 | 2 | Live Streaming & Client Broadcast | <ul><li>[Live Map Page](frontend/live_map.html)</li><li>[Bus Detail Panel](frontend/bus_detail.html)</li><li>[Route Overlay Component](frontend/js/route_overlay.js)</li></ul> | <ul><li>[Live Location Controller](backend/api/live_location.php)</li><li>[Broadcast Controller](backend/api/broadcast.php)</li></ul> | <ul><li>[GPS Records Table](database/gps_records.sql)</li><li>[Vehicles Table](database/vehicles.sql)</li></ul> |
 | 3 | Dynamic ETA & Route Progress Engine | <ul><li>[ETA Board Page](frontend/eta_board.html)</li><li>[Route Progress Page](frontend/route_progress.html)</li></ul> | <ul><li>[ETA Controller](backend/api/eta.php)</li><li>[Route Progress Engine](backend/helpers/route_progress.php)</li></ul> | <ul><li>[Stops Table](database/stops.sql)</li><li>[Routes Table](database/routes.sql)</li><li>[Timetables Table](database/timetables.sql)</li></ul> |
 | 4 | Integration | <ul><li>[Integrated Dashboard Page](frontend/dashboard.html)</li><li>[Live Map and ETA Linking](frontend/live_map.html)</li></ul> | <ul><li>[API Integration Layer](backend/api/index.php)</li><li>[Postman Test Collection](tests/postman_collection.json)</li></ul> | <ul><li>[Unified Database Schema](database/utcompass.sql)</li></ul> |
@@ -64,7 +64,8 @@
 
 | **Sprint** | **Module** | **FrontEnd** | **BackEnd** | **Database** |
 | ---------- | ---------- | ------------ | ----------- | ------------ |
-| 1 | Parking Lot Monitoring | • [Parking Dashboard](assets/index/dashboard.php) | • [Parking Data Controller](api/parking/get_parking_data.php)<br>• [Parking Status Controller](api/parking/update_status.php) | • [Parking Database Schema](database/parking_database.sql) |
+
+| 1 | Parking Lot Monitoring | [Parking Dashboard](assets/index/dashboard.php)<br>[Shared CSS](assets/style/style.css)<br>[UTCompass Theme](assets/style/utcompass-theme.css)<br>[Parking JavaScript](assets/script/parking.js)<br>[UTCompass Logo](assets/img/utcompass-logo.webp) | [Parking Data Controller](api/parking/get_parking_data.php)<br>[Parking Status Controller](api/parking/update_status.php) | [Parking Database](database/parking_database.sql) |
 | 2 | Space Allocation | • [Parking Reservation Page](frontend/parking_reservation.html)<br>• [Space Selection Page](frontend/space_selection.html) | • [Reservation Controller](backend/api/reservation.php)<br>• [Space Allocation Controller](backend/api/space_allocation.php) | • [Parking Reservations Table](database/parking_reservations.sql)<br>• [Parking Spaces Table](database/parking_spaces.sql) |
 | 3 | Customer Support | • [Parking Support Page](frontend/parking_support.html)<br>• [Report Issue Page](frontend/report_issue.html) | • [Support Ticket Controller](backend/api/support_ticket.php)<br>• [Ticket Management Controller](backend/api/ticket_management.php) | • [Support Tickets Table](database/support_tickets.sql) |
 | 4 | Integration | • [Parking Overview Page](frontend/parking_overview.html)<br>• [Integrated Parking Page](frontend/integrated_parking.html) | • [Parking API](backend/api/parking_api.php)<br>• [Parking Integration](backend/api/parking_integration.php) | • [Parking System Database](database/parking_system.sql) |
