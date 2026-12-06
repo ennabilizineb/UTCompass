@@ -1,3 +1,3 @@
 <?php
-header('Location: parking/dashboard.php');
+header('Location: assets/index/dashboard.php');
 exit;

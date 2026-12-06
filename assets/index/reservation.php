@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -104,21 +104,34 @@ function e($value) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Space Allocation | UTCompass</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../style/utcompass-theme.css" rel="stylesheet">
+    <link href="../style/style.css" rel="stylesheet">
 </head>
 <body>
 
-<nav class="navbar navbar-dark app-navbar">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="dashboard.php">UTCompass</a>
-        <a href="dashboard.php" class="btn btn-outline-light btn-sm">Parking Dashboard</a>
+<header class="uc-nav">
+    <div class="uc-nav__inner uc-shell">
+        <a class="uc-brand" href="dashboard.php" aria-label="UTCompass home">
+            <img class="uc-brand__logo" src="../img/utcompass-logo.webp" alt="" width="40" height="40">
+            <span class="uc-brand__text">
+                <span class="uc-brand__name">UTCompass</span>
+                <span class="uc-brand__sub">Campus parking services</span>
+            </span>
+        </a>
+        <nav aria-label="Subsystem 4 navigation">
+            <a href="dashboard.php">Parking Overview</a>
+            <a href="reservation.php" aria-current="page">Reservations</a>
+            <a href="customer_support.php">Customer Support</a>
+        </nav>
     </div>
-</nav>
+</header>
 
-<main class="container py-5">
-    <p class="eyebrow">SUBSYSTEM 4 · SPACE ALLOCATION</p>
-    <h1 class="page-title mb-2">Parking Space Reservation</h1>
-    <p class="text-secondary">Select an available parking space and submit your reservation details.</p>
+<main class="uc-shell">
+    <section class="uc-head">
+        <p class="eyebrow">SUBSYSTEM 4 · SPACE ALLOCATION</p>
+        <h1 class="page-title">Parking Space Reservation</h1>
+        <p>Select an available parking space and submit your reservation details.</p>
+    </section>
 
     <?php if ($message !== ''): ?>
         <div class="alert alert-<?= e($messageType) ?>">
@@ -126,7 +139,7 @@ function e($value) {
         </div>
     <?php endif; ?>
 
-    <section class="panel-card mb-4">
+    <section class="panel-card uc-panel mb-4">
         <h2 class="section-title mb-3">Create a reservation</h2>
 
         <form method="POST" class="row g-3">
@@ -181,11 +194,11 @@ function e($value) {
         </form>
     </section>
 
-    <section class="panel-card">
+    <section class="panel-card uc-panel">
         <h2 class="section-title mb-3">Reservation Records</h2>
 
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
+        <div class="table-responsive uc-tablewrap">
+            <table class="table table-hover align-middle uc-table">
                 <thead>
                     <tr>
                         <th>Student</th>
@@ -205,7 +218,7 @@ function e($value) {
                         <td><?= e($r['start_time']) ?></td>
                         <td><?= e($r['end_time']) ?></td>
                         <td>
-                            <span class="badge bg-success">
+                            <span class="uc-badge uc-badge--ok">
                                 <?= e($r['reservation_status']) ?>
                             </span>
                         </td>

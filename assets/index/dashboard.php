@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -45,25 +45,38 @@ function e($value): string {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Parking Monitor | UTCompass</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../style/utcompass-theme.css" rel="stylesheet">
+    <link href="../style/style.css" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="dashboard.php"><span class="brand-mark">U</span> UTCompass</a>
-        <span class="navbar-text text-white-50 small">Parking Availability</span>
+<header class="uc-nav">
+    <div class="uc-nav__inner uc-shell">
+        <a class="uc-brand" href="dashboard.php" aria-label="UTCompass home">
+            <img class="uc-brand__logo" src="../img/utcompass-logo.webp" alt="" width="40" height="40">
+            <span class="uc-brand__text">
+                <span class="uc-brand__name">UTCompass</span>
+                <span class="uc-brand__sub">Campus parking services</span>
+            </span>
+        </a>
+        <nav aria-label="Subsystem 4 navigation">
+            <a href="dashboard.php" aria-current="page">Parking Overview</a>
+            <a href="reservation.php">Reservations</a>
+            <a href="customer_support.php">Customer Support</a>
+        </nav>
     </div>
-</nav>
+</header>
 
-<main class="container py-4 py-lg-5">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
-        <div>
+<main class="uc-shell">
+    <section class="uc-head uc-head--bar mb-4">
+        <div class="uc-head__text">
             <p class="eyebrow mb-2">SUBSYSTEM 4 · PARKING LOT MONITORING</p>
-            <h1 class="page-title mb-2">Campus parking overview</h1>
-            <p class="text-secondary mb-0">View recorded parking-space availability across the demonstration lots.</p>
+            <h1 class="page-title">Campus parking overview</h1>
+            <p>View recorded parking-space availability across the demonstration lots.</p>
         </div>
-        <div class="updated-chip"><span class="status-dot"></span> Local demonstration data</div>
-    </div>
+        <div class="uc-head__tools">
+            <span class="updated-chip"><span class="status-dot"></span> Local demonstration data</span>
+        </div>
+    </section>
 
     <?php if ($notice !== ''): ?>
         <div class="alert alert-<?= e($noticeType) ?> alert-dismissible fade show" role="alert">
@@ -76,14 +89,14 @@ function e($value): string {
         <strong>Prototype notice:</strong> The figures shown are sample records stored in your local database. They are not connected to UTM sensors or a live parking system.
     </div>
 
-    <section class="row g-3 mb-4" aria-label="Parking summary">
-        <div class="col-6 col-xl-3"><div class="metric-card"><div class="metric-label">Total capacity</div><div class="metric-value"><?= $totals['capacity'] ?></div><div class="metric-foot">Configured spaces</div></div></div>
-        <div class="col-6 col-xl-3"><div class="metric-card metric-available"><div class="metric-label">Available</div><div class="metric-value"><?= $totals['available'] ?></div><div class="metric-foot">Ready to use</div></div></div>
-        <div class="col-6 col-xl-3"><div class="metric-card metric-occupied"><div class="metric-label">Occupied</div><div class="metric-value"><?= $totals['occupied'] ?></div><div class="metric-foot">Currently marked occupied</div></div></div>
-        <div class="col-6 col-xl-3"><div class="metric-card metric-reserved"><div class="metric-label">Reserved</div><div class="metric-value"><?= $totals['reserved'] ?></div><div class="metric-foot">Marked reserved</div></div></div>
+    <section class="uc-stats mb-4" aria-label="Parking summary">
+        <div class="uc-stat-col"><div class="metric-card uc-stat"><div class="metric-label uc-stat__label">Total capacity</div><div class="metric-value uc-stat__value"><?= $totals['capacity'] ?></div><div class="metric-foot">Configured spaces</div></div></div>
+        <div class="uc-stat-col"><div class="metric-card metric-available uc-stat uc-stat--ok"><div class="metric-label uc-stat__label">Available</div><div class="metric-value uc-stat__value"><?= $totals['available'] ?></div><div class="metric-foot">Ready to use</div></div></div>
+        <div class="uc-stat-col"><div class="metric-card metric-occupied uc-stat uc-stat--bad"><div class="metric-label uc-stat__label">Occupied</div><div class="metric-value uc-stat__value"><?= $totals['occupied'] ?></div><div class="metric-foot">Currently marked occupied</div></div></div>
+        <div class="uc-stat-col"><div class="metric-card metric-reserved uc-stat uc-stat--warn"><div class="metric-label uc-stat__label">Reserved</div><div class="metric-value uc-stat__value"><?= $totals['reserved'] ?></div><div class="metric-foot">Marked reserved</div></div></div>
     </section>
 
-    <section class="panel-card mb-4">
+    <section class="panel-card uc-panel mb-4">
         <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3">
             <div><h2 class="section-title mb-1">Parking lots</h2><p class="text-secondary small mb-0">Availability is calculated from the individual space records.</p></div>
             <span class="small text-secondary align-self-sm-center"><?= count($lots) ?> lot(s) recorded</span>
@@ -100,7 +113,7 @@ function e($value): string {
                     $percent = $recorded > 0 ? (int) round(($occupied / $recorded) * 100) : 0;
                 ?>
                 <div class="col-12 col-lg-6">
-                    <article class="lot-card h-100">
+                    <article class="lot-card uc-panel h-100">
                         <div class="d-flex justify-content-between align-items-start gap-3">
                             <div><span class="lot-kicker">PARKING AREA</span><h3 class="lot-title"><?= e($lot['lot_name']) ?></h3><p class="lot-location mb-0"><?= e($lot['location']) ?></p></div>
                             <span class="occupancy-badge"><?= $percent ?>% occupied</span>
@@ -121,9 +134,9 @@ function e($value): string {
         <?php endif; ?>
     </section>
 
-    <section class="panel-card">
+    <section class="panel-card uc-panel">
         <div class="mb-3"><h2 class="section-title mb-1">Update a space status</h2><p class="text-secondary small mb-0">Local prototype control for demonstrating occupancy updates.</p></div>
-        <form action="update_status.php" method="post" class="row g-3 align-items-end">
+        <form action="../../api/parking/update_status.php" method="post" class="row g-3 align-items-end">
             <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
             <div class="col-12 col-md-4">
                 <label for="space_id" class="form-label">Parking space</label>
@@ -150,6 +163,6 @@ function e($value): string {
     <footer class="app-footer text-center mt-4">UTCompass · SCSE2243 Application Development Project 1 · Parking Lot Monitoring prototype</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../assets/js/parking.js"></script>
+<script src="../script/parking.js"></script>
 </body>
 </html>

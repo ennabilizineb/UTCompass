@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 try {
     $sql = "SELECT l.lot_id, l.lot_name, l.location, l.total_capacity,

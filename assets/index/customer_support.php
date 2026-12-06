@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -69,27 +69,40 @@ function h($value) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer Support | UTCompass</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="../assets/css/style.css" rel="stylesheet">
+<link href="../style/utcompass-theme.css" rel="stylesheet">
+    <link href="../style/style.css" rel="stylesheet">
 </head>
 <body>
 
-<nav class="navbar navbar-dark app-navbar">
-<div class="container">
-<a class="navbar-brand fw-bold" href="dashboard.php">UTCompass</a>
-<a href="dashboard.php" class="btn btn-outline-light btn-sm">Dashboard</a>
-</div>
-</nav>
+<header class="uc-nav">
+    <div class="uc-nav__inner uc-shell">
+        <a class="uc-brand" href="dashboard.php" aria-label="UTCompass home">
+            <img class="uc-brand__logo" src="../img/utcompass-logo.webp" alt="" width="40" height="40">
+            <span class="uc-brand__text">
+                <span class="uc-brand__name">UTCompass</span>
+                <span class="uc-brand__sub">Campus parking services</span>
+            </span>
+        </a>
+        <nav aria-label="Subsystem 4 navigation">
+            <a href="dashboard.php">Parking Overview</a>
+            <a href="reservation.php">Reservations</a>
+            <a href="customer_support.php" aria-current="page">Customer Support</a>
+        </nav>
+    </div>
+</header>
 
-<main class="container py-5">
+<main class="uc-shell">
+<section class="uc-head">
 <p class="eyebrow">SUBSYSTEM 4 · CUSTOMER SUPPORT</p>
 <h1 class="page-title">Customer Support</h1>
-<p class="text-secondary">Report parking issues and manage support requests.</p>
+<p>Report parking issues and manage support requests.</p>
+</section>
 
 <?php if ($message): ?>
 <div class="alert alert-info"><?= h($message) ?></div>
 <?php endif; ?>
 
-<section class="panel-card mb-4">
+<section class="panel-card uc-panel mb-4">
 <h2 class="section-title mb-3">Submit a support request</h2>
 
 <form method="POST" class="row g-3">
@@ -132,11 +145,11 @@ function h($value) {
 </form>
 </section>
 
-<section class="panel-card">
+<section class="panel-card uc-panel">
 <h2 class="section-title mb-3">Support Ticket Management</h2>
 
-<div class="table-responsive">
-<table class="table table-hover align-middle">
+<div class="table-responsive uc-tablewrap">
+<table class="table table-hover align-middle uc-table">
 <thead>
 <tr>
 <th>ID</th>
@@ -155,7 +168,12 @@ function h($value) {
 <td><?= h($ticket['student_name']) ?></td>
 <td><?= h($ticket['subject']) ?></td>
 <td><?= h($ticket['category']) ?></td>
-<td><?= h($ticket['status']) ?></td>
+<td>
+<?php
+$statusClass = $ticket['status'] === 'Resolved' ? 'uc-badge--ok' : ($ticket['status'] === 'In Progress' ? 'uc-badge--warn' : 'uc-badge--neutral');
+?>
+<span class="uc-badge <?= $statusClass ?>"><?= h($ticket['status']) ?></span>
+</td>
 <td>
 <form method="POST" class="d-flex gap-2">
 <input type="hidden" name="csrf_token" value="<?= h($_SESSION['csrf_token']) ?>">

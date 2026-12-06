@@ -1,9 +1,9 @@
 <?php
 session_start();
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: dashboard.php');
+    header('Location: ../../assets/index/dashboard.php');
     exit;
 }
 
@@ -20,7 +20,7 @@ $allowedStatuses = ['Available', 'Occupied', 'Reserved'];
 if (!$spaceId || !in_array($status, $allowedStatuses, true)) {
     $_SESSION['flash_message'] = 'Please select a valid parking space and status.';
     $_SESSION['flash_type'] = 'warning';
-    header('Location: dashboard.php');
+    header('Location: ../../assets/index/dashboard.php');
     exit;
 }
 
@@ -45,5 +45,5 @@ try {
     $_SESSION['flash_type'] = 'danger';
 }
 
-header('Location: dashboard.php');
+header('Location: ../../assets/index/dashboard.php');
 exit;
