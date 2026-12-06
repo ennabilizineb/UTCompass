@@ -186,6 +186,7 @@
   $('btnClear').addEventListener('click', () => {
     $('logBody').innerHTML = '<tr><td colspan="6" class="empty">Nothing sent yet. Press Start driving or Send one point.</td></tr>';
     rawPts.length = 0; smoothedPts.length = 0;
+    seq = 0;   // numbering restarts with the log
     Object.assign(counts, { sent: 0, ok: 0, rej: 0, err: 0 });
     render();
   });
