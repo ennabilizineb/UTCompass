@@ -6,20 +6,8 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-$sql = "SELECT
-            l.lot_id,
-            l.lot_name,
-            l.location,
-            l.total_capacity,
-            COUNT(s.space_id) AS recorded_spaces,
-            COALESCE(SUM(s.status = 'Available'), 0) AS available_spaces,
-            COALESCE(SUM(s.status = 'Occupied'), 0) AS occupied_spaces,
-            COALESCE(SUM(s.status = 'Reserved'), 0) AS reserved_spaces
-        FROM parking_lots l
-        LEFT JOIN parking_spaces s ON s.lot_id = l.lot_id
-        GROUP BY l.lot_id, l.lot_name, l.location, l.total_capacity
-        ORDER BY l.lot_name";
-$lots = $pdo->query($sql)->fetchAll();
+require_once __DIR__ . '/../../api/parking/allocation.php';
+[$lots, $spaces] = parkingOverview($pdo);
 
 $totals = ['capacity' => 0, 'available' => 0, 'occupied' => 0, 'reserved' => 0];
 foreach ($lots as $lot) {
@@ -71,7 +59,7 @@ function e($value): string {
         <div class="uc-head__text">
             <p class="eyebrow mb-2">SUBSYSTEM 4 · PARKING LOT MONITORING</p>
             <h1 class="page-title">Campus parking overview</h1>
-            <p>View recorded parking-space availability across the demonstration lots.</p>
+            <p>Current availability in Malaysia time. Refresh to see changes.</p>
         </div>
         <div class="uc-head__tools">
             <span class="updated-chip"><span class="status-dot"></span> Local demonstration data</span>
@@ -93,7 +81,7 @@ function e($value): string {
         <div class="uc-stat-col"><div class="metric-card uc-stat"><div class="metric-label uc-stat__label">Total capacity</div><div class="metric-value uc-stat__value"><?= $totals['capacity'] ?></div><div class="metric-foot">Configured spaces</div></div></div>
         <div class="uc-stat-col"><div class="metric-card metric-available uc-stat uc-stat--ok"><div class="metric-label uc-stat__label">Available</div><div class="metric-value uc-stat__value"><?= $totals['available'] ?></div><div class="metric-foot">Ready to use</div></div></div>
         <div class="uc-stat-col"><div class="metric-card metric-occupied uc-stat uc-stat--bad"><div class="metric-label uc-stat__label">Occupied</div><div class="metric-value uc-stat__value"><?= $totals['occupied'] ?></div><div class="metric-foot">Currently marked occupied</div></div></div>
-        <div class="uc-stat-col"><div class="metric-card metric-reserved uc-stat uc-stat--warn"><div class="metric-label uc-stat__label">Reserved</div><div class="metric-value uc-stat__value"><?= $totals['reserved'] ?></div><div class="metric-foot">Marked reserved</div></div></div>
+        <div class="uc-stat-col"><div class="metric-card metric-reserved uc-stat uc-stat--warn"><div class="metric-label uc-stat__label">Reserved</div><div class="metric-value uc-stat__value"><?= $totals['reserved'] ?></div><div class="metric-foot">Active bookings and manual holds</div></div></div>
     </section>
 
     <section class="panel-card uc-panel mb-4">
@@ -135,7 +123,7 @@ function e($value): string {
     </section>
 
     <section class="panel-card uc-panel">
-        <div class="mb-3"><h2 class="section-title mb-1">Update a space status</h2><p class="text-secondary small mb-0">Local prototype control for demonstrating occupancy updates.</p></div>
+        <div class="mb-3"><h2 class="section-title mb-1">Update a space status</h2><p class="text-secondary small mb-0">Manual holds remain until released. Timed bookings expire automatically.</p></div>
         <form action="../../api/parking/update_status.php" method="post" class="row g-3 align-items-end">
             <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
             <div class="col-12 col-md-4">
@@ -143,7 +131,6 @@ function e($value): string {
                 <select class="form-select" id="space_id" name="space_id" required>
                     <option value="">Choose a space</option>
                     <?php
-                    $spaces = $pdo->query("SELECT s.space_id, s.space_code, s.status, l.lot_name FROM parking_spaces s JOIN parking_lots l ON l.lot_id=s.lot_id ORDER BY l.lot_name, s.space_code")->fetchAll();
                     foreach ($spaces as $space): ?>
                         <option value="<?= (int) $space['space_id'] ?>"><?= e($space['lot_name'] . ' · ' . $space['space_code'] . ' (' . $space['status'] . ')') ?></option>
                     <?php endforeach; ?>

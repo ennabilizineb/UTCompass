@@ -1,0 +1,21 @@
+.booking .panel-card,.booking .notice{margin-bottom:20px}
+.booking .finder,.booking .bays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:16px;align-items:end}
+.booking .details{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.booking label{font-weight:600;font-size:14px;min-width:0}
+.booking select,.booking input:not([type=radio]),.booking button{font:inherit;min-height:46px;border:1px solid #c9c8cd;border-radius:9px;padding:9px 12px;background:white;color:#252531;width:100%;margin-top:6px}
+.booking button{cursor:pointer;background:var(--uc-maroon,#761539);color:white;border-color:transparent;font-weight:700;width:auto}
+.booking button:hover{filter:brightness(1.2)}
+.booking .bays{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:16px 0 22px}
+.booking .bay{padding:14px 16px;border:2px solid #e1e2e6;background:#f4f5f6;border-radius:12px;color:#636777}
+.booking .bay b{font-size:22px}
+.booking .bay span{display:block}
+.booking .bay input{float:right;accent-color:#00785d;width:18px;height:18px}
+.booking .free,.booking .notice{background:#edf9f3;color:#116447;border-color:#badecc;cursor:pointer}
+.booking .free:has(:checked){border-color:#087656;box-shadow:0 0 0 2px #d6ede4}
+.booking .notice{padding:14px 18px;border-radius:10px;cursor:default}
+.booking .problem{background:#feebeb;color:#9a2931}
+.booking .record{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #ddd;overflow-wrap:anywhere}
+.booking .record div{flex:1 1 190px}
+.booking .cancel{min-height:36px;background:white;color:#84213e;border:1px solid currentColor;margin:0}
+@media(max-width:880px){.booking .finder{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.booking .finder{grid-template-columns:1fr}.booking .bays{gap:8px;grid-template-columns:1fr 1fr}}
