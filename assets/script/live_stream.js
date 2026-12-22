@@ -41,7 +41,7 @@
   const btnFitAll    = document.getElementById('btn-fit-all');
 
   function setStatus(mode, text) {
-    elStatus.className = `stream-pill ${mode}`;
+    elStatus.className = mode === 'live' ? 'uc-runstate is-running' : 'uc-runstate';
     elStatusText.textContent = text;
   }
 
@@ -58,14 +58,14 @@
   function buildIcon(bus) {
     const heading = bus.heading_deg !== null ? Math.round(bus.heading_deg) : 0;
     const arrow = bus.heading_deg !== null
-      ? `<span style="display:inline-block; transform:rotate(${heading}deg);">▲</span>`
-      : '●';
-    const cls = bus.stale ? 'bus-marker-wrap stale' : 'bus-marker-wrap';
+        ? `<span style="display:inline-block; transform:rotate(${heading}deg);">▲</span>`
+        : '●';
+    const bg = bus.stale ? '#d97706' : '#7a1638';
     return L.divIcon({
-      className: '',
-      html: `<div class="${cls}" title="${bus.name} (${bus.plate_no})">${arrow}</div>`,
-      iconSize: [34, 34],
-      iconAnchor: [17, 17],
+        className: '',
+        html: `<div style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${bg};color:#fff;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,0.28);" title="${bus.name} (${bus.plate_no})">${arrow}</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
     });
   }
 
@@ -104,6 +104,45 @@
         markers.set(bus.vehicle_id, m);
       }
     }
+
+    // Remove markers for vehicles no longer returned
+    for (const [vid, m] of markers.entries()) {
+      if (!seenIds.has(vid)) {
+        map.removeLayer(m);
+        markers.delete(vid);
+      }
+    }
+
+    if (buses.length === 0) {
+      elBusList.innerHTML = `<tr><td colspan="3" class="empty">No bus has reported yet. Start the GPS Simulator to stream live positions.</td></tr>`;
+      return;
+    }
+
+    elBusList.innerHTML = buses.map((bus) => {
+      const sel = bus.vehicle_id === selectedVehicleId ? 'is-selected' : '';
+      const badgeCls = bus.stale ? 'uc-badge uc-badge--warn' : 'uc-badge uc-badge--ok';
+      const badgeText = bus.stale ? 'Quiet' : 'Live';
+      return `
+        <tr class="${sel}" data-id="${bus.vehicle_id}" tabindex="0">
+          <td><strong>${bus.name}</strong><br/><span style="color:var(--uc-muted);">${bus.plate_no}</span></td>
+          <td>${Number(bus.speed_kmh).toFixed(1)} km/h</td>
+          <td><span class="${badgeCls}">${badgeText}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    elBusList.querySelectorAll('tr[data-id]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const vid = Number(row.dataset.id);
+        selectedVehicleId = vid;
+        const m = markers.get(vid);
+        if (m) {
+          map.panTo(m.getLatLng(), { animate: true });
+          m.openPopup();
+        }
+      });
+    });
+  }
 
     // Remove markers for vehicles no longer returned
     for (const [vid, m] of markers.entries()) {
