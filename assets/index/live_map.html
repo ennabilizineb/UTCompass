@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Map | UTCompass</title>
+  <link rel="stylesheet" href="../style/utcompass.css" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    .live-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .live-layout { grid-template-columns: 1fr; }
+    }
+    #campus-map {
+      width: 100%;
+      height: 540px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #eef2f5;
+      z-index: 1;
+    }
+    .bus-list-item {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .bus-list-item:hover { background: #f8f9fa; }
+    .bus-list-item.selected {
+      border-color: #7b1f3a;
+      border-left: 4px solid #7b1f3a;
+      background: #fdf6f8;
+    }
+    .bus-marker-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #7b1f3a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .bus-marker-wrap.stale { background: #b45309; }
+    .stream-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .stream-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .stream-pill.live .stream-dot { background: #16a34a; }
+    .stream-pill.fallback .stream-dot { background: #d97706; }
+    .stream-pill.offline .stream-dot { background: #dc2626; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../img/utcompass-logo.png" alt="UTCompass" class="brand-logo" onerror="this.style.display='none'" />
+      <span class="brand-name">UTCompass</span>
+    </div>
+    <nav class="page-switcher" aria-label="Module Navigation">
+      <a href="gps_simulator.html" class="pill">GPS Simulator</a>
+      <a href="telemetry_monitor.html" class="pill">Telemetry Monitor</a>
+      <a href="live_map.html" class="pill active"><span class="pill-dot"></span>Live Map</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <div>
+        <h1 style="margin:0;">Live Fleet Map</h1>
+        <p style="margin:0.2rem 0 0; color:#64748b;">Real-time smoothed positions via Server-Sent Events (SSE)</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <span id="stream-status" class="stream-pill">
+          <span class="stream-dot"></span>
+          <span id="stream-status-text">Connecting...</span>
+        </span>
+        <button id="btn-fit-all" type="button" class="btn">Fit all buses</button>
+      </div>
+    </div>
+
+    <div id="error-banner" class="alert alert-danger" style="display:none; margin-top:0.75rem;"></div>
+
+    <section class="live-layout">
+      <aside class="card" style="padding:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <h2 style="margin:0; font-size:1rem;">Active Buses</h2>
+          <span id="bus-count" style="font-size:0.85rem; color:#64748b;">0 reporting</span>
+        </div>
+        <div id="bus-list">
+          <p style="color:#64748b; font-size:0.9rem;">Waiting for live stream...</p>
+        </div>
+        <hr style="margin:1rem 0; border:none; border-top:1px solid rgba(0,0,0,0.08);" />
+        <div style="font-size:0.8rem; color:#64748b;">
+          <div><strong>Stream:</strong> <code>../../api/tracking/stream.php</code></div>
+          <div><strong>Last update:</strong> <span id="last-update">—</span></div>
+        </div>
+      </aside>
+
+      <div class="card" style="padding:0.5rem;">
+        <div id="campus-map" aria-label="UTM Johor Bahru Live Campus Map"></div>
+      </div>
+    </section>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="../script/live_stream.js"></script>
+</body>
+</html>
