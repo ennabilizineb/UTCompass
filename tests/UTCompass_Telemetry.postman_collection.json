@@ -1,0 +1,314 @@
+{
+  "info": {
+    "name": "UTCompass - Module 2.1 Telemetry",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/utcompass"
+    },
+    {
+      "key": "api_key",
+      "value": "demo-key-bus01"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Valid point -> 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 1.5596,\n  \"lng\": 103.6381,\n  \"speed_kmh\": 20,\n  \"accuracy_m\": 8,\n  \"recorded_at\": \"{{now}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('now', new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 accepted', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().accepted).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Missing API key -> 401",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 1.5596,\n  \"lng\": 103.6381,\n  \"recorded_at\": \"{{now}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('now', new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Outside campus -> 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 3.139,\n  \"lng\": 101.686,\n  \"recorded_at\": \"{{now}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('now', new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Missing lat -> 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lng\": 103.6381,\n  \"recorded_at\": \"{{now}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('now', new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Huge jump right after #1 -> rejected outlier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 1.575,\n  \"lng\": 103.66,\n  \"recorded_at\": \"{{now}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('now', new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 rejected', () => { pm.response.to.have.status(200); const b = pm.response.json(); pm.expect(b.accepted).to.eql(false); pm.expect(b.reason).to.eql('speed_outlier'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Old timestamp -> rejected stale",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lat\": 1.5596,\n  \"lng\": 103.6381,\n  \"recorded_at\": \"2020-01-01T00:00:00Z\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set('now', new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('stale', () => { const b = pm.response.json(); pm.expect(b.accepted).to.eql(false); pm.expect(b.reason).to.eql('stale_or_duplicate'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. GET latest positions -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 + buses array', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().buses).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. DELETE method -> 405",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/tracking/telemetry.php"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('405', () => pm.response.to.have.status(405));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
