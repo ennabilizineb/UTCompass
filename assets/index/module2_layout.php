@@ -6,6 +6,7 @@ function module2_h($value): string {
 function module2_header(string $title): void {
     $flash = $_SESSION['module2_flash'] ?? null;
     unset($_SESSION['module2_flash']);
+    $currentPage= basename($_SERVER['SCRIPT_NAME']);
     ?>
 <!doctype html>
 <html lang="en">
@@ -18,7 +19,7 @@ function module2_header(string $title): void {
 <link rel="stylesheet" href="../style/subsystem1.css">
 </head>
 <body class="bg-light">
-<header class="uc-nav"><div class="uc-nav__inner uc-shell"><a class="uc-brand" href="admin.php"><img class="uc-brand__logo" src="../img/utcompass-logo.jpeg" alt="UTCompass Logo"><span class="uc-brand__text"><span class="uc-brand__name">UTCompass</span><span class="uc-brand__sub">Shuttle routes &amp; assignments</span></span></a><nav aria-label="Subsystem 1 navigation"><a href="admin.php">Routes</a><a href="stops.php">Stops</a><a href="vehicles.php">Vehicles</a><a href="drivers.php">Drivers</a><a href="assignments.php">Assignments</a></nav></div></header>
+<header class="uc-nav"><div class="uc-nav__inner uc-shell"><a class="uc-brand" href="admin.php"><img class="uc-brand__logo" src="../img/utcompass-logo.jpeg" alt="UTCompass Logo"><span class="uc-brand__text"><span class="uc-brand__name">UTCompass</span><span class="uc-brand__sub">Shuttle routes &amp; assignments</span></span></a><nav aria-label="Subsystem 1 navigation"><a href="admin.php">Routes</a><a href="stops.php">Stops</a><a href="vehicles.php" <?= $currentPage === 'vehicles.php' ? 'aria-current="page"' : '' ?>>Vehicles</a><a href="drivers.php" <?= $currentPage === 'drivers.php' ? 'aria-current="page"' : '' ?>>Drivers</a><a href="assignments.php" <?= $currentPage === 'assignments.php' ? 'aria-current="page"' : '' ?>>Assignments</a></nav></div></header>
 <main class="uc-shell py-4"><section class="uc-head"><h1><?=module2_h($title)?></h1><p>Subsystem 1 · Shuttle management</p></section>
 <?php if ($flash): ?><div class="alert <?=$flash['ok'] ? 'alert-success' : 'alert-danger'?>" role="alert"><?=module2_h($flash['message'])?></div><?php endif; ?>
 <?php
