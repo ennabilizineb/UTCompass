@@ -1,0 +1,725 @@
+{
+  "info": {
+    "name": "UTCompass - Subsystem 3 - Sprint 1 - Passenger Check-in",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/UTCompass"
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Get CSRF token (run first)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/csrf.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "csrf.php"
+          ],
+          "query": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.collectionVariables.set('csrf', pm.response.json().csrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shuttles list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/shuttles.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "shuttles.php"
+          ],
+          "query": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('has shuttles', function(){ pm.expect(pm.response.json().shuttles.length).to.be.above(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify valid pass (UTC-1001)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=UTC-1001",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "UTC-1001"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('success', function(){ pm.expect(pm.response.json().success).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify invalid format",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=!!",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "!!"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function(){ pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify expired (UTC-1002)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=UTC-1002",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "UTC-1002"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is expired', function(){ pm.expect(pm.response.json().reason_code).to.eql('expired'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify suspended (UTC-1003)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=UTC-1003",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "UTC-1003"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is suspended', function(){ pm.expect(pm.response.json().reason_code).to.eql('suspended'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify not yet valid (UTC-1005)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=UTC-1005",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "UTC-1005"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is not_yet_valid', function(){ pm.expect(pm.response.json().reason_code).to.eql('not_yet_valid'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify cancelled (UTC-1006)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=UTC-1006",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "UTC-1006"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is cancelled', function(){ pm.expect(pm.response.json().reason_code).to.eql('cancelled'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verify unknown pass",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/verify_pass.php?pass_code=UTC-9999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "verify_pass.php"
+          ],
+          "query": [
+            {
+              "key": "pass_code",
+              "value": "UTC-9999"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is not_found', function(){ pm.expect(pm.response.json().reason_code).to.eql('not_found'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in without CSRF",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "pass_code",
+              "value": "UTC-1001"
+            },
+            {
+              "key": "shuttle_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function(){ pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in success (UTC-1001, shuttle 1)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "pass_code",
+              "value": "UTC-1001"
+            },
+            {
+              "key": "shuttle_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('success (first run, or after 5 min)', function(){ pm.expect(pm.response.json().success).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in duplicate (run straight after)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "pass_code",
+              "value": "UTC-1001"
+            },
+            {
+              "key": "shuttle_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is duplicate', function(){ pm.expect(pm.response.json().reason_code).to.eql('duplicate'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in expired (UTC-1002)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "pass_code",
+              "value": "UTC-1002"
+            },
+            {
+              "key": "shuttle_id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('reason is expired', function(){ pm.expect(pm.response.json().reason_code).to.eql('expired'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in unknown shuttle",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "pass_code",
+              "value": "UTC-1001"
+            },
+            {
+              "key": "shuttle_id",
+              "value": "99"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function(){ pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in missing shuttle",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "csrf",
+              "value": "{{csrf}}"
+            },
+            {
+              "key": "pass_code",
+              "value": "UTC-1001"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function(){ pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check-in with GET (wrong method)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin.php"
+          ],
+          "query": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 405', function(){ pm.response.to.have.status(405); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History (all)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin_history.php?limit=20",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin_history.php"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });",
+              "pm.test('has summary', function(){ pm.expect(pm.response.json().summary).to.have.property('total'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History (rejected only)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin_history.php?result=rejected",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin_history.php"
+          ],
+          "query": [
+            {
+              "key": "result",
+              "value": "rejected"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function(){ pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History bad date",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reservations/checkin_history.php?date=abc",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "checkin_history.php"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "abc"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function(){ pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
