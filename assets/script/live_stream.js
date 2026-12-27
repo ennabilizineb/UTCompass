@@ -58,14 +58,14 @@
   function buildIcon(bus) {
     const heading = bus.heading_deg !== null ? Math.round(bus.heading_deg) : 0;
     const arrow = bus.heading_deg !== null
-        ? `<span style="display:inline-block; transform:rotate(${heading}deg);">▲</span>`
-        : '●';
+      ? `<span style="display:inline-block; transform:rotate(${heading}deg);">▲</span>`
+      : '●';
     const bg = bus.stale ? '#d97706' : '#7a1638';
     return L.divIcon({
-        className: '',
-        html: `<div style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${bg};color:#fff;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,0.28);" title="${bus.name} (${bus.plate_no})">${arrow}</div>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
+      className: '',
+      html: `<div style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${bg};color:#fff;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,0.28);" title="${bus.name} (${bus.plate_no})">${arrow}</div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
     });
   }
 
@@ -144,50 +144,6 @@
     });
   }
 
-    // Remove markers for vehicles no longer returned
-    for (const [vid, m] of markers.entries()) {
-      if (!seenIds.has(vid)) {
-        map.removeLayer(m);
-        markers.delete(vid);
-      }
-    }
-
-    if (buses.length === 0) {
-      elBusList.innerHTML = `<p style="color:#64748b; font-size:0.9rem;">No bus has reported yet. Start the GPS Simulator to stream live positions.</p>`;
-      return;
-    }
-
-    elBusList.innerHTML = buses.map((bus) => {
-      const sel = bus.vehicle_id === selectedVehicleId ? 'selected' : '';
-      const badgeColor = bus.stale ? '#b45309' : '#15803d';
-      const badgeBg = bus.stale ? '#fef3c7' : '#dcfce7';
-      const badgeText = bus.stale ? 'Quiet' : 'Live';
-      return `
-        <div class="bus-list-item ${sel}" data-vid="${bus.vehicle_id}" tabindex="0">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${bus.name}</strong>
-            <span style="font-size:0.75rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:999px; color:${badgeColor}; background:${badgeBg};">${badgeText}</span>
-          </div>
-          <div style="font-size:0.85rem; color:#475569; margin-top:0.2rem;">
-            ${bus.plate_no} &middot; ${Number(bus.speed_kmh).toFixed(1)} km/h &middot; ${bus.age_seconds}s ago
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    elBusList.querySelectorAll('.bus-list-item').forEach((el) => {
-      el.addEventListener('click', () => {
-        const vid = Number(el.dataset.vid);
-        selectedVehicleId = vid;
-        const m = markers.get(vid);
-        if (m) {
-          map.panTo(m.getLatLng(), { animate: true });
-          m.openPopup();
-        }
-      });
-    });
-  }
-
   function startFallbackPolling() {
     if (pollTimer) return;
     setStatus('fallback', 'Polling fallback (3s)');
@@ -237,6 +193,12 @@
       } catch (err) {
         console.error('Invalid SSE payload:', err);
       }
+    });
+
+    eventSource.addEventListener('stream_error', (e) => {
+      console.error('SSE server error:', e.data);
+      setStatus('offline', 'Stream Error');
+      showError(`Stream error: ${e.data}`);
     });
 
     eventSource.addEventListener('error', () => {
