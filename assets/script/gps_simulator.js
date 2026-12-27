@@ -3,7 +3,26 @@
   const $ = id => document.getElementById(id);
   const M_PER_DEG = 111320;
   // Approximate loop around UTM JB. Replace with real bus-stop coordinates later.
-  const ROUTE = [[1.5585, 103.6350], [1.5610, 103.6380], [1.5600, 103.6420], [1.5570, 103.6400]];
+  // Actual UTM JB campus road loop waypoints (Lingkaran Ilmu area)
+  const ROUTE = [
+    [1.55890, 103.63560],
+    [1.55965, 103.63610],
+    [1.56045, 103.63670],
+    [1.56110, 103.63735],
+    [1.56145, 103.63810],
+    [1.56130, 103.63895],
+    [1.56085, 103.63985],
+    [1.56025, 103.64070],
+    [1.55965, 103.64135],
+    [1.55895, 103.64145],
+    [1.55820, 103.64110],
+    [1.55755, 103.64045],
+    [1.55715, 103.63955],
+    [1.55720, 103.63855],
+    [1.55760, 103.63755],
+    [1.55815, 103.63665],
+    [1.55860, 103.63600]
+  ];
   const MAX_SHOWN = 80;
 
   const plot = new TrackPlot($('plot'));
