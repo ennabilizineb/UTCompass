@@ -17,3 +17,10 @@ function s3_test_schema(PDO $pdo): void {
     INSERT INTO shuttles (id, plate_no, route_name) VALUES (1,'JQA 1234','Campus Route A'),(2,'JQB 5678','Campus Route B');
     ");
 }
+
+// Module 2 (service alerts): SQLite copy of database/s3_alerts_schema.sql. Call after s3_test_schema().
+function s3_test_alerts_schema(PDO $pdo): void {
+    $pdo->exec("
+    CREATE TABLE service_alerts (id INTEGER PRIMARY KEY AUTOINCREMENT, shuttle_id INTEGER NULL, alert_type TEXT, severity TEXT, title TEXT, message TEXT, delay_minutes INTEGER NULL, status TEXT DEFAULT 'active', created_at TEXT, resolved_at TEXT NULL);
+    ");
+}

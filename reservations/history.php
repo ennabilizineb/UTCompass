@@ -41,7 +41,9 @@ try {
     </a>
     <nav class="uc-tabs" aria-label="Pages">
       <a class="uc-tab" href="checkin.php">Check-in</a>
+      <a class="uc-tab" href="alerts.php">Alerts</a>
       <a class="uc-tab is-active" href="history.php">History</a>
+      <a class="uc-tab" href="admin_alerts.php">Manage alerts</a>
     </nav>
   </header>
 

@@ -101,3 +101,32 @@ a{color:var(--uc-primary)}
 .uc-panel .uc-result{margin-top:0}
 .uc-empty-note{margin:0;color:var(--uc-muted);font-size:.92rem}
 .uc-input--code::placeholder{text-transform:none;letter-spacing:0}
+
+/* ---- Module 2: service alerts ---- */
+.uc-filters--3{grid-template-columns:1fr 1fr 1fr auto}
+.uc-filters--3 .uc-actions{flex-wrap:nowrap}
+@media(max-width:760px){.uc-filters--3{grid-template-columns:1fr 1fr}}
+.uc-stat--warning{border-top-color:var(--uc-amber)}.uc-stat--warning strong{color:var(--uc-amber)}
+.uc-stats--mini{margin:18px 0 0}
+.uc-alert{background:#fff;border:1px solid var(--uc-line);border-left:5px solid var(--uc-muted);border-radius:var(--uc-radius);box-shadow:0 2px 8px rgba(15,23,42,.05);padding:14px 18px;margin-bottom:14px}
+.uc-alert--critical{border-left-color:var(--uc-red)}
+.uc-alert--warning{border-left-color:var(--uc-amber)}
+.uc-alert--info{border-left-color:var(--uc-teal)}
+.uc-alert--resolved{opacity:.65}
+.uc-alert-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.uc-alert-head h2{margin:0;font-size:1.05rem}
+.uc-alert-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0;color:var(--uc-muted);font-size:.85rem}
+.uc-alert-body{margin:6px 0;font-size:.95rem}
+.uc-alert-time{margin:6px 0 0;color:var(--uc-muted);font-size:.78rem}
+.uc-tag{display:inline-block;padding:1px 9px;border-radius:6px;background:var(--uc-subtle);border:1px solid var(--uc-line);color:var(--uc-ink);font-size:.75rem;font-weight:700}
+.uc-pill--critical{background:#fbe0e0;color:#a52a2a}
+.uc-pill--warning{background:#fdecd0;color:#8a5200}
+.uc-pill--info{background:#dff3f0;color:#0f6b60}
+.uc-pill--active{background:#fdecd0;color:#8a5200}
+.uc-pill--resolved{background:var(--uc-subtle);color:var(--uc-muted)}
+.uc-textarea{height:96px;padding:10px 12px;resize:vertical;font-family:inherit}
+.uc-error{min-height:0;margin-top:4px;color:var(--uc-red);font-size:.8rem}
+.uc-section-title{margin:28px 0 12px;font-size:1.1rem;font-weight:700}
+.uc-cell-wrap{white-space:normal;min-width:180px}
+.uc-btn--small{min-height:32px;padding:0 12px;font-size:.8rem}
+[hidden]{display:none!important}
